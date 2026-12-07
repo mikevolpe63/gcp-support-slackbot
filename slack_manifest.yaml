@@ -1,0 +1,34 @@
+display_information:
+  name: GCP Support Bot
+  description: Open, escalate, and monitor Google Cloud Support cases from Slack.
+  background_color: "#1a73e8"
+features:
+  bot_user:
+    display_name: GCP Support Bot
+    always_online: true
+  slash_commands:
+    - command: /gcp-support
+      url: https://REPLACE_WITH_CLOUD_RUN_URL/slack/events
+      description: Open, escalate, inspect, comment on, and monitor GCP Support cases
+      usage_hint: "[open | escalate <id> | status <id> | list | comment <id> | priority <id> <P1-P4> | close <id> | sync | help]"
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - chat:write
+      - commands
+      - reactions:write
+      - users:read
+settings:
+  event_subscriptions:
+    request_url: https://REPLACE_WITH_CLOUD_RUN_URL/slack/events
+    bot_events:
+      - app_mention
+  interactivity:
+    is_enabled: true
+    request_url: https://REPLACE_WITH_CLOUD_RUN_URL/slack/events
+    message_menu_options_url: https://REPLACE_WITH_CLOUD_RUN_URL/slack/events
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
